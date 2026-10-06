@@ -1,0 +1,51 @@
+# Installation
+
+Requires Node.js 18+. Reading session files needs no provider credentials;
+pricing lookups fetch a public catalog, and `--light` skips them.
+
+## Try it without installing
+
+```sh
+npx @sriinnu/tokmeter --today
+```
+
+## CLI + TUI
+
+```sh
+npm install -g @sriinnu/tokmeter
+tokmeter --today
+tokmeter-tui
+```
+
+## Daemon, MCP server, statusline
+
+These live in `@sriinnu/tokmeter-mcp`:
+
+```sh
+npm install -g @sriinnu/tokmeter-mcp
+tokmeter-mcp daemon start      # warm aggregation daemon (HTTP 9877, WS 9876)
+tokmeter-mcp serve             # MCP server over stdio
+tokmeter-mcp statusline        # one statusline tick
+```
+
+MCP client config (stdio):
+
+```json
+{ "command": "npx", "args": ["-y", "@sriinnu/tokmeter-mcp", "serve"] }
+```
+
+The default command launches a terminal UI, so the MCP entry point is the
+`serve` subcommand. On macOS, `tokmeter-mcp daemon install-agent` installs a
+launchd LaunchAgent so the daemon auto-starts at login and respawns on crash.
+
+## macOS menubar app
+
+Apple silicon, macOS 14+.
+
+```sh
+brew install --cask sriinnu/homebrew-tap/tokmeterbar
+```
+
+Or download `TokmeterBar-<version>.zip` from
+[GitHub Releases](https://github.com/sriinnu/tokmeter/releases) and move it to
+`/Applications`. The app auto-updates via Sparkle from a signed appcast.
