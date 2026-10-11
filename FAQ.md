@@ -2,8 +2,9 @@
 
 **Does any data leave my machine?**
 No. Tokmeter reads session files your agents already wrote. No API keys, no
-telemetry, no account. The only outbound request is an optional fetch of a public
-model-price catalog, which `--light` skips.
+telemetry, no account. The CLI's only outbound request is an optional fetch of a public
+model-price catalog, which `--light` skips. The macOS app also checks GitHub for
+app updates (Sparkle).
 
 **Is the cost a bill?**
 It's an estimate. Where a tool reports its own cost, that's used; otherwise cost
@@ -12,7 +13,8 @@ negotiated rates, and subscription plans aren't modeled.
 
 **Why doesn't updating prices change yesterday's cost?**
 Sealed days are a ledger, frozen at the prices of the day they sealed. Only today
-reprices when the catalog updates. Lifetime totals mix pricing eras — prefer
+reprices when the catalog updates (from the next release, also when your
+`pricing-overrides.json` changes). Lifetime totals mix pricing eras — prefer
 `today`/`week`/`month` for a number shown to a human.
 
 **Which agents are supported?**
@@ -22,7 +24,9 @@ An agent with no built-in parser can register a path and emit a usage line via
 `customSources`.
 
 **Can I delete old session data safely?**
-Yes — `tokmeter cleanup` (or `tokmeter_cleanup_execute`) always backs up first.
+Yes — `tokmeter cleanup` always backs up first; `tokmeter_cleanup_execute`
+backs up by default unless called with `backup: false`. From the next release the
+MCP tool always backs up and ignores `backup: false`.
 Scope it to `--until` yesterday or older: sealed days survive in the relay ledger,
 but today isn't sealed until midnight rollover. See
 [CLI reference](CLI-Reference) and

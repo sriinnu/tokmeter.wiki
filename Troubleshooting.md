@@ -16,7 +16,10 @@ so it can't produce this error.
 The daemon isn't answering: `tokmeter-mcp daemon status`, then
 `tokmeter-mcp daemon start` (or `daemon install-agent` for always-on). A bar that
 reads "offline" while the daemon is healthy is usually a stale `/tmp` pidfile; it
-self-heals in ~10s, or `daemon restart` forces it.
+self-heals in ~10s, or `daemon restart` forces it. If the daemon is running but
+not answering (`curl http://127.0.0.1:9877/api/ready` times out),
+`tokmeter-mcp daemon restart` restarts it (under the LaunchAgent:
+`launchctl kickstart -k gui/$(id -u)/com.tokmeter.daemon`).
 
 ### "My history is shrinking"
 

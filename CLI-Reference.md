@@ -1,7 +1,7 @@
 # CLI reference
 
 ```sh
-tokmeter                 # overview (today by default)
+tokmeter                 # overview: projects + totals, all time (add --today, --week …)
 tokmeter models          # per-model cost/tokens
 tokmeter projects        # per-project breakdown
 tokmeter daily           # day-by-day
@@ -14,7 +14,7 @@ tokmeter pricing <model> # price lookup
 
 - Scope: `--today`, `--week`, `--month`, `--since YYYY-MM-DD --until YYYY-MM-DD`, `--older-than 30d|2w|1m`, `--year N`
 - Project: `--project NAME` (substring)
-- Provider: `--claude`, `--codex`, `--gemini`, `--cursor`, `--opencode`, `--amp`, `--muse`, `--cline`, `--augment`, `--copilot-cli`, `--kimi`, `--qwen`, `--roocode`, `--kilo`, `--kilocode`, `--droid`, `--openclaw`, `--pi`, `--mux`, `--ribhu`, `--grok`, `--custom` (repeatable)
+- Provider: `--claude`, `--codex`, `--gemini`, `--cursor`, `--opencode`, `--amp`, `--muse`, `--cline`, `--augment`, `--copilot-cli`, `--kimi`, `--qwen`, `--roocode`, `--kilo`, `--kilocode`, `--droid`, `--openclaw`, `--pi`, `--mux`, `--ribhu`, `--grok`, `--custom`, `--synthetic` (repeatable)
 - Output: `--json`, `--light` (skip pricing lookups)
 
 ## Backup, snapshot & cleanup

@@ -6,7 +6,7 @@ pricing lookups fetch a public catalog, and `--light` skips them.
 ## Try it without installing
 
 ```sh
-npx @sriinnu/tokmeter --today
+npx -y @sriinnu/tokmeter --today
 ```
 
 ## CLI + TUI
@@ -33,6 +33,16 @@ MCP client config (stdio):
 ```json
 { "command": "npx", "args": ["-y", "@sriinnu/tokmeter-mcp", "serve"] }
 ```
+
+For Claude Code, register it with its CLI instead of editing a file:
+
+```bash
+claude mcp add tokmeter --scope user -- npx -y @sriinnu/tokmeter-mcp serve
+```
+
+`tokmeter-mcp install-mcp` in v1.14.1 writes Claude Code's entry to
+`~/.claude/settings.json`, which Claude Code doesn't load MCP servers from; from
+the next release it runs `claude mcp add` for you.
 
 The default command launches a terminal UI, so the MCP entry point is the
 `serve` subcommand. On macOS, `tokmeter-mcp daemon install-agent` installs a

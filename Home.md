@@ -5,10 +5,12 @@
 Tokmeter reads the session files your AI coding agents already write to disk and
 turns them into token and cost totals by project, model, provider, and day —
 across Claude Code, Codex, Gemini CLI, Cursor, and 20+ more. No API keys, no
-telemetry, no account. Your data never leaves the machine.
+telemetry, no account. Your usage data stays on your machine; the only network
+calls are an optional public price-catalog fetch (`--light` skips it) and the
+macOS app's update check.
 
 ```sh
-npx @sriinnu/tokmeter --today
+npx -y @sriinnu/tokmeter --today
 ```
 
 ## Start here
