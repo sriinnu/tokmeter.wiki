@@ -40,9 +40,9 @@ For Claude Code, register it with its CLI instead of editing a file:
 claude mcp add tokmeter --scope user -- npx -y @sriinnu/tokmeter-mcp serve
 ```
 
-`tokmeter-mcp install-mcp` in v1.14.1 writes Claude Code's entry to
-`~/.claude/settings.json`, which Claude Code doesn't load MCP servers from; from
-the next release it runs `claude mcp add` for you.
+Since 1.15.0, `tokmeter-mcp install-mcp` runs `claude mcp add` for you. Older
+versions wrote the entry to `~/.claude/settings.json`, which Claude Code doesn't
+load MCP servers from; if you set it up that way, delete that entry.
 
 The default command launches a terminal UI, so the MCP entry point is the
 `serve` subcommand. On macOS, `tokmeter-mcp daemon install-agent` installs a

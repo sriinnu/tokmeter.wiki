@@ -35,7 +35,7 @@ registration, not queries):
 | `/api/summary` | The full `TokmeterSummary` |
 | `/api/stats`, `/api/daily`, `/api/models`, `/api/providers`, `/api/projects`, `/api/sessions` | Scoped aggregates |
 | `/api/statbar-signals` | Burn rate, cache hit, pace, billing window |
-| `/api/rates` | (next release) Per-model $/M rates (input, output, cache read/write) with the price source; `?scope=all` for every model with usage |
+| `/api/rates` | Per-model $/M rates (input, output, cache read/write) with the price source; `?scope=all` for every model with usage |
 
 > **Never run a full scan in a loop.** A full corpus scan is memory-heavy;
 > anything polling more than once a minute should read the daemon or the MCP

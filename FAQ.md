@@ -13,7 +13,7 @@ negotiated rates, and subscription plans aren't modeled.
 
 **Why doesn't updating prices change yesterday's cost?**
 Sealed days are a ledger, frozen at the prices of the day they sealed. Only today
-reprices when the catalog updates (from the next release, also when your
+reprices when the catalog updates (since 1.15.0, also when your
 `pricing-overrides.json` changes). Lifetime totals mix pricing eras — prefer
 `today`/`week`/`month` for a number shown to a human.
 
@@ -24,9 +24,9 @@ An agent with no built-in parser can register a path and emit a usage line via
 `customSources`.
 
 **Can I delete old session data safely?**
-Yes — `tokmeter cleanup` always backs up first; `tokmeter_cleanup_execute`
-backs up by default unless called with `backup: false`. From the next release the
-MCP tool always backs up and ignores `backup: false`.
+Yes — `tokmeter cleanup` always backs up first, and since 1.15.0 so does
+`tokmeter_cleanup_execute`: it ignores `backup: false` and says so. An empty
+filter, which would match everything, is refused.
 Scope it to `--until` yesterday or older: sealed days survive in the relay ledger,
 but today isn't sealed until midnight rollover. See
 [CLI reference](CLI-Reference) and
