@@ -28,6 +28,22 @@ normal scan never re-derives them. A dropped total is almost always a display
 issue (daemon drift, or a project fragmented across subfolders) — sum the
 aggregate files on disk to confirm the ledger is intact.
 
+### A tool's models are missing (OpenCode, Cursor, Zed, …)
+
+Fixed in 1.15.2. OpenCode's SQLite history wasn't read, and under Node the
+published package had no SQLite driver, so OpenCode, Kilo CLI, Cursor, Zed,
+Codex Desktop and Antigravity came back empty. 1.15.2 uses Node's built-in
+`node:sqlite` — **Node 22.13+** (or 23.4+). After upgrading, fill sealed days
+once with `tokmeter backfill --opencode --days 40` (adds only that tool; others
+untouched).
+
+### A model shows "Unavailable" vs $0.00
+
+"Unavailable" = no price known; the tokens are real. $0.00 = known free: an
+OpenCode `-free` model, a local model (Ollama, LM Studio, llama.cpp, MLX), or a
+tool that reported zero. Subscriptions and coding plans are estimated at API
+rates, not shown as free.
+
 ### High CPU / memory
 
 Don't call a full scan in a loop — read the daemon (`127.0.0.1:9877`) or MCP
