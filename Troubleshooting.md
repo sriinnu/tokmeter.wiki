@@ -30,9 +30,9 @@ aggregate files on disk to confirm the ledger is intact.
 
 ### A tool's models are missing (OpenCode, Cursor, Zed, …)
 
-Fixed in 1.15.2. OpenCode's SQLite history wasn't read, and under Node the
+Fixed in 1.16.0. OpenCode's SQLite history wasn't read, and under Node the
 published package had no SQLite driver, so OpenCode, Kilo CLI, Cursor, Zed,
-Codex Desktop and Antigravity came back empty. 1.15.2 uses Node's built-in
+Codex Desktop and Antigravity came back empty. 1.16.0 uses Node's built-in
 `node:sqlite` — **Node 22.13+** (or 23.4+). After upgrading, fill sealed days
 once with `tokmeter backfill --opencode --days 40` (adds only that tool; others
 untouched).
@@ -43,6 +43,15 @@ untouched).
 OpenCode `-free` model, a local model (Ollama, LM Studio, llama.cpp, MLX), or a
 tool that reported zero. Subscriptions and coding plans are estimated at API
 rates, not shown as free.
+
+### The statusline is blank, or shows `~` and an age
+
+Since 1.16.0 the statusline never waits more than ~300 ms on the daemon (Claude
+Code cancels slower renders, which left it blank). A late number shows dimmed
+with its age (`today ~$138 2m old`); `today — daemon offline` means the daemon
+isn't running and is being started. If it stays stale, run
+`tokmeter-mcp daemon install-agent` once: older LaunchAgents ran the daemon in
+macOS's throttled Background class.
 
 ### High CPU / memory
 
