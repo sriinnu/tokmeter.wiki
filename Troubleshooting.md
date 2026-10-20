@@ -28,6 +28,14 @@ normal scan never re-derives them. A dropped total is almost always a display
 issue (daemon drift, or a project fragmented across subfolders) — sum the
 aggregate files on disk to confirm the ledger is intact.
 
+### "A day may be missing usage"
+
+Since 1.17.0 the daemon checks each day after it seals and warns when session
+files changed that day, carry a real token count, and fed nothing into the
+ledger. Run `tokmeter coverage --date YYYY-MM-DD` to list them, and open an
+issue with the folder layout (not the files). See
+[Troubleshooting in the repo](https://github.com/sriinnu/tokmeter/blob/main/docs/troubleshooting.md).
+
 ### A tool's models are missing (OpenCode, Cursor, Zed, …)
 
 Fixed in 1.16.0. OpenCode's SQLite history wasn't read, and under Node the
