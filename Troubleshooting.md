@@ -45,6 +45,14 @@ Codex Desktop and Antigravity came back empty. 1.16.0 uses Node's built-in
 once with `tokmeter backfill --opencode --days 40` (adds only that tool; others
 untouched).
 
+### Kimi Code usage is missing
+
+Fixed in 1.18.0. Only the old Kimi CLI folder (`~/.kimi`) was read; the Kimi
+Code app and its CLI write `~/.kimi-code`, in a different format. After
+upgrading, fill sealed days once with `tokmeter backfill --kimi --days 30`
+(adds only Kimi; others untouched). `kimi-for-coding` is a plan alias that
+doesn't name its model, so it counts tokens but shows unpriced.
+
 ### A model shows "Unavailable" vs $0.00
 
 "Unavailable" = no price known; the tokens are real. $0.00 = known free: an
