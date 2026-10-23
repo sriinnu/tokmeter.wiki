@@ -21,6 +21,17 @@ not answering (`curl http://127.0.0.1:9877/api/ready` times out),
 `tokmeter-mcp daemon restart` restarts it (under the LaunchAgent:
 `launchctl kickstart -k gui/$(id -u)/com.tokmeter.daemon`).
 
+### HTTP requests return 401, or a dashboard bookmark returns 403
+
+Since 1.19.2, `/api/ready` is the only anonymous daemon route. Other HTTP
+reads and WebSocket connections need the owner's token from
+`~/.tokmeter/daemon/daemon.token`; a stale client or a daemon left running from
+an older version can give mismatched results. Upgrade the CLI/MCP package and
+the bar, then run `tokmeter-mcp daemon restart`. For a custom client, read the
+token at request time and send `Authorization: Bearer <token>` without putting
+the token in logs or command arguments. Open the web dashboard from the bar's
+Settings again; its direct URL is deliberately session-gated.
+
 ### "My history is shrinking"
 
 Sealed days are immutable and frozen at the prices of the day they sealed; a
