@@ -25,7 +25,7 @@ npx -y @sriinnu/tokmeter --today
 
 The repository is the source of truth; these pages summarize and link into it.
 
-- [MCP tool reference](https://github.com/sriinnu/tokmeter/blob/main/docs/mcp-tools.md) — all 24 `tokmeter_` tools
+- [MCP tool reference](https://github.com/sriinnu/tokmeter/blob/main/docs/mcp-tools.md) — all 22 `tokmeter_` tools, all read-only
 - [How the numbers work](https://github.com/sriinnu/tokmeter/blob/main/docs/how-the-numbers-work.md) — bucket semantics, where estimates enter
 - [Backup, snapshot & restore](https://github.com/sriinnu/tokmeter/blob/main/docs/backup-restore.md) — the confirmation/backup model
 - [Consuming tokmeter](https://github.com/sriinnu/tokmeter/blob/main/docs/consuming-tokmeter.md) — integration guidance

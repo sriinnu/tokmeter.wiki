@@ -80,6 +80,15 @@ isn't running and is being started. If it stays stale, run
 `tokmeter-mcp daemon install-agent` once: older LaunchAgents ran the daemon in
 macOS's throttled Background class.
 
+### Claude Code runs a missing `danger-guard.sh` / `network-guard.sh` hook
+
+`tokmeter-mcp install-hooks` and `install-all` in releases up to 1.19.3 added
+PreToolUse hooks pointing at `script-helpers/*-guard.sh` files that only
+existed on the author's machine. Upgrade `@sriinnu/tokmeter-mcp`, then run
+`tokmeter-mcp uninstall-hooks`; it removes those entries and nothing else.
+Don't use the old version's `uninstall-hooks`: it deleted every hook in
+`~/.claude/settings.json`, including yours.
+
 ### High CPU / memory
 
 Don't call a full scan in a loop — read the daemon (`127.0.0.1:9877`) or MCP
