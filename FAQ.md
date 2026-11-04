@@ -1,10 +1,17 @@
 # FAQ
 
 **Does any data leave my machine?**
-No. Tokmeter reads session files your agents already wrote. No provider API keys, no
-telemetry, no account. The CLI's only outbound request is an optional fetch of a public
-model-price catalog, which `--light` skips. The macOS app also checks GitHub for
-app updates (Sparkle).
+Your usage data doesn't. Tokmeter reads session files your agents already wrote, and
+sends no credentials and no telemetry. There's no account.
+
+It does make requests. It downloads public price catalogs, and the daemon refreshes
+them on its own about daily. `--light` skips pricing for one command and doesn't affect
+the daemon. The macOS app also checks GitHub for app updates (Sparkle).
+[Security and privacy](https://github.com/sriinnu/tokmeter/blob/main/docs/security.md)
+lists the hosts.
+
+A separately installed kosha MCP server or CLI can use your API keys and write to the
+same price file. Tokmeter doesn't control that, and it never sends those keys itself.
 
 **Can another local account read the daemon's usage data?**
 Since 1.19.2, private HTTP routes and live WebSocket connections require the
@@ -41,9 +48,10 @@ rate. Which upstream OpenRouter used isn't on disk, so OpenRouter is priced at
 its list rate.
 
 **Which agents are supported?**
-20+ formats, including Claude Code, Codex, Gemini CLI, Cursor, OpenCode, Amp,
-Muse, Cline, Augment, Copilot CLI, Kimi CLI and Kimi Code, Qwen, Roo, Kilo,
-Droid, Zed, and more.
+24 agents and editors have a built-in parser, including Claude Code, Codex, Gemini
+CLI, Cursor, OpenCode, Amp, Muse, Cline, Augment, Copilot CLI, Kimi CLI and Kimi
+Code, Qwen, Roo, Kilo, Droid, Zed and DeepSeek Harness. That counts Codex CLI and
+Desktop separately, and Kilo Code and Kilo CLI separately.
 An agent with no built-in parser can register a path and emit a usage line via
 `customSources`; Ribhu and Chitragupta are tracked this way.
 
@@ -59,6 +67,11 @@ but today isn't sealed until midnight rollover. See
 **What's the difference between the two npm packages?**
 `@sriinnu/tokmeter` is the core API + CLI + TUI. `@sriinnu/tokmeter-mcp` is the
 MCP server, daemon, and statusline (it was `@sriinnu/drishti` through 1.12.0).
+
+**Do free models show up?**
+Yes. A model whose id ends in `-free` or `:free`, like OpenCode's `beam-free`, counts
+its tokens at $0. The menu bar labels it `free`. Any other $0 reads as unknown, because
+a missing price isn't the same as free.
 
 **Is it free / open source?**
 Applications are AGPL-3.0-only; core source is MPL-2.0.

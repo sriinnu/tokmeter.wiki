@@ -92,8 +92,9 @@ Don't use the old version's `uninstall-hooks`: it deleted every hook in
 ### High CPU / memory
 
 Don't call a full scan in a loop — read the daemon (`127.0.0.1:9877`) or MCP
-server instead. Editing/re-saving old transcripts bumps their mtime and can
-trigger a rescan.
+server instead. Editing or re-saving old transcripts bumps their modification time
+and can make the daemon re-read them. It won't add usage to today, because a file's
+newest event time decides that, not its modification time or path date.
 
 ### The MCP registry shows an old version
 

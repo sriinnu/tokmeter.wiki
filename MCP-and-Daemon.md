@@ -17,9 +17,10 @@ All tools are prefixed `tokmeter_`. Start with `tokmeter_pulse` — it answers m
 
 **Every MCP tool is read-only.** All 22 declare `readOnlyHint: true`. An agent
 can preview a cleanup with `tokmeter_cleanup_preview` and list backups with
-`tokmeter_backups`, but deleting and restoring are not available over MCP: the
-user runs `tokmeter cleanup` or `tokmeter restore` in a terminal, or uses the
-TUI. Releases up to 1.19.3 had owner-gated `tokmeter_cleanup_execute` and
+`tokmeter_backups`, but deleting and restoring are not available over MCP or the
+daemon: the user runs `tokmeter cleanup` or `tokmeter restore` in a terminal, or
+uses the TUI. Releases before 1.21.0 had token-gated daemon routes for them, which
+nothing in the repository called. Releases up to 1.19.3 had owner-gated `tokmeter_cleanup_execute` and
 `tokmeter_restore` tools behind `TOKMETER_ENABLE_DESTRUCTIVE_MCP=1`; both, and
 the variable, are gone. See
 [Backup & restore](https://github.com/sriinnu/tokmeter/blob/main/docs/backup-restore.md#confirmation-and-backup-where-the-gate-lives).
@@ -46,7 +47,24 @@ clients must do the same and must not log it.
 | `/api/statbar-signals` | Burn rate, cache hit, pace, billing window |
 | `/api/quota` | Plan windows per agent (Codex weekly, Claude Code 5h and 7d): used %, reset time, and whether the current pace runs out first |
 | `/api/coverage` | The last week's coverage reports: session files that changed on a sealed day and fed no usage (1.17.0+) |
-| `/api/rates` | Per-model $/M rates (input, output, cache read/write) with the price source; `?scope=all` for every model with usage |
+| `/api/rates` | Per-model $/M rates (input, output, cache read/write) with the price source and any price warning; `?scope=all` for every model with usage |
+| `/api/today-models` | Today's per-model split |
+| `/api/health` | Pricing health, including today's models with no price |
+| `/api/pricing-status`, `/api/anomalies`, `/api/cron-status` | Age of the price catalog, recent price moves over 25%, and the daily price job |
+| `/api/cross-tool` | Today's tokens projected on your top models |
+| `/api/session-ledger` | Cumulative totals for one transcript (`?transcript=<path>`) |
+| `/api/backups`, `/api/themes` | Backup list and theme list |
+| `/api/antigravity-live` | Latest saved Antigravity credit snapshot |
+
+These change something, so they're POST only and need the token too:
+
+| Endpoint | Does |
+| --- | --- |
+| `/api/rescan` | Rescan session files |
+| `/api/update-pricing` | Refresh the price catalogs |
+| `/api/antigravity-live/fetch` | Read Antigravity's status once, whatever `daemon.antigravityLivePolling` says |
+
+The daemon has no route that deletes or restores anything.
 
 > **Never run a full scan in a loop.** A full corpus scan is memory-heavy;
 > anything polling more than once a minute should read the daemon or the MCP

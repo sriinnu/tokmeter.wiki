@@ -1,10 +1,17 @@
 # Installation
 
-Requires Node.js 18+. Tools that keep their history in SQLite — OpenCode, Kilo
-CLI, Cursor, Zed, Codex Desktop, Antigravity — need **Node 22.13+** (or 23.4+)
-for its built-in `node:sqlite`; on older Node those sources stay empty. Reading
-session files needs no provider credentials; pricing lookups fetch a public
-catalog, and `--light` skips them.
+Requires **Node.js 22+**. Two sources need a little more:
+
+- OpenCode, Kilo CLI, Cursor, Zed, Codex Desktop and Antigravity keep history in
+  SQLite and need **22.13+** (or 23.4+) for `node:sqlite`. On older Node those
+  sources stay empty.
+- DeepSeek Harness compresses its logs with zstd and needs **22.15+**. On older
+  Node its compressed sessions are skipped, with a warning naming how many.
+
+Tokmeter sends no provider credentials. Pricing downloads public catalogs, and
+`--light` skips that for one command. The daemon refreshes them on its own about
+daily whatever `--light` says. See
+[Security and privacy](https://github.com/sriinnu/tokmeter/blob/main/docs/security.md).
 
 ## Try it without installing
 
@@ -60,8 +67,8 @@ The default command launches a terminal UI, so the MCP entry point is the
 `serve` subcommand. On macOS, `tokmeter-mcp daemon install-agent` installs a
 launchd LaunchAgent so the daemon auto-starts at login and respawns on crash.
 
-After upgrading to 1.19.2, restart the daemon so its protected HTTP and
-WebSocket listeners replace the older process:
+After every upgrade, restart the daemon so the new version replaces the running
+process:
 
 ```sh
 tokmeter-mcp daemon restart
@@ -70,7 +77,7 @@ tokmeter-mcp daemon status
 
 The token is created under `~/.tokmeter/daemon/`; keep that directory private.
 Existing Tokmeter settings and caches are tightened to owner-only permissions
-as the new version uses them. No provider credentials are needed.
+as the new version uses them.
 
 ## macOS menubar app
 
@@ -82,4 +89,5 @@ brew install --cask sriinnu/homebrew-tap/tokmeterbar
 
 Or download `TokmeterBar-<version>.zip` from
 [GitHub Releases](https://github.com/sriinnu/tokmeter/releases) and move it to
-`/Applications`. The app auto-updates via Sparkle from a signed appcast.
+`/Applications`. The app auto-updates via Sparkle from a signed appcast. It needs
+Node.js 22+ with npx for the local daemon.

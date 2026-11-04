@@ -13,6 +13,21 @@ tokmeter alias list      # merge, rename, tag or hide projects (set/merge/tag/hi
 tokmeter config list     # knobs in ~/.tokmeter/config.json (get/set/reset/path)
 ```
 
+## Prices
+
+```sh
+tokmeter update          # refresh the price catalogs now; today reprices on the next scan
+tokmeter routes          # today's tokens priced on every model you've used, cheapest first
+tokmeter pricing-audit   # JSON: which of today's models resolved a price, and which moved over 25%
+tokmeter install-cron    # macOS: run `tokmeter update` daily at 00:05 through launchd
+tokmeter cron-status     # is that job installed, and when did it last run
+tokmeter uninstall-cron  # remove it
+```
+
+`update` (also `refresh`, `kosha-refresh`, `kosha-update`), `routes` and
+`pricing-audit` are in `tokmeter --help` since 1.21.0. `routes` accepts
+`--project` and `--json`.
+
 `live`, `statusline`, `daemon`, `install-mcp`, `install-statusline` and
 `editors` are forwarded to `@sriinnu/tokmeter-mcp`, so install that package for
 them; they're also available as `tokmeter-mcp <command>`.
@@ -21,8 +36,8 @@ them; they're also available as `tokmeter-mcp <command>`.
 
 - Scope: `--today`, `--week`, `--month`, `--since YYYY-MM-DD --until YYYY-MM-DD`, `--older-than 30d|2w|1m`, `--year N`
 - Project: `--project NAME` (substring)
-- Provider: `--claude`, `--codex`, `--gemini`, `--cursor`, `--opencode`, `--amp`, `--muse`, `--cline`, `--augment`, `--copilot-cli`, `--kimi`, `--qwen`, `--roocode`, `--kilo`, `--kilocode`, `--droid`, `--openclaw`, `--pi`, `--mux`, `--ribhu`, `--chitragupta`, `--grok`, `--custom`, `--synthetic` (repeatable)
-- Output: `--json`, `--light` (skip pricing lookups)
+- Provider: `--claude`, `--codex`, `--gemini`, `--cursor`, `--opencode`, `--amp`, `--muse`, `--cline`, `--augment`, `--copilot-cli`, `--deepseek-harness`, `--kimi`, `--qwen`, `--roocode`, `--kilo`, `--kilocode`, `--droid`, `--openclaw`, `--pi`, `--mux`, `--ribhu`, `--chitragupta`, `--grok`, `--custom`, `--synthetic` (repeatable)
+- Output: `--json`, `--light` (skip pricing and the catalog refresh for this command; the daemon still refreshes on its own)
 
 ## Backup, snapshot & cleanup
 

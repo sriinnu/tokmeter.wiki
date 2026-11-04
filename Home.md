@@ -4,10 +4,11 @@
 
 Tokmeter reads the session files your AI coding agents already write to disk and
 turns them into token and cost totals by project, model, provider, and day —
-across Claude Code, Codex, Gemini CLI, Cursor, and 20+ more. No provider API keys, no
-telemetry, no account. Your usage data stays on your machine; the only network
-calls are an optional public price-catalog fetch (`--light` skips it) and the
-macOS app's update check.
+across 24 agents and editors, including Claude Code, Codex, Gemini CLI and Cursor. It
+sends no credentials and no telemetry, and there's no account. Your usage data stays on
+your machine. It does download public price catalogs, automatically about daily through
+the daemon, and the macOS app checks for updates. See
+[Security and privacy](https://github.com/sriinnu/tokmeter/blob/main/docs/security.md).
 
 ```sh
 npx -y @sriinnu/tokmeter --today
@@ -30,6 +31,7 @@ The repository is the source of truth; these pages summarize and link into it.
 - [Backup, snapshot & restore](https://github.com/sriinnu/tokmeter/blob/main/docs/backup-restore.md) — the confirmation/backup model
 - [Consuming tokmeter](https://github.com/sriinnu/tokmeter/blob/main/docs/consuming-tokmeter.md) — integration guidance
 - [Architecture](https://github.com/sriinnu/tokmeter/blob/main/docs/architecture.md) — daemon lifecycle, storage, refresh
+- [Security and privacy](https://github.com/sriinnu/tokmeter/blob/main/docs/security.md) — what is read, what leaves the machine, how releases are signed
 
 ## Packages
 
