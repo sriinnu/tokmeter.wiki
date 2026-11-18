@@ -13,6 +13,21 @@ tokmeter alias list      # merge, rename, tag or hide projects (set/merge/tag/hi
 tokmeter config list     # knobs in ~/.tokmeter/config.json (get/set/reset/path)
 ```
 
+## Cursor
+
+```sh
+tokmeter cursor-hook install    # record Cursor's per-turn token usage via a stop hook
+tokmeter cursor-hook status     # hook state, journal path, last turn, turns today (--json)
+tokmeter cursor-hook uninstall  # remove only tokmeter's entry from ~/.cursor/hooks.json
+tokmeter cursor sync            # opt-in: download your billed usage from cursor.com (--since D, --dry-run, --json)
+```
+
+Cursor 3.11 stopped saving token counts locally, so since 1.22.0 the daemon
+installs the stop hook where `~/.cursor` exists. Its turns are recorded but not
+yet counted, until they have been checked against a live Cursor turn.
+`cursor sync` is the only command that sends a credential: the session the
+Cursor app already holds, to cursor.com, and only when you run it.
+
 ## Prices
 
 ```sh
@@ -36,7 +51,8 @@ them; they're also available as `tokmeter-mcp <command>`.
 
 - Scope: `--today`, `--week`, `--month`, `--since YYYY-MM-DD --until YYYY-MM-DD`, `--older-than 30d|2w|1m`, `--year N`
 - Project: `--project NAME` (substring)
-- Provider: `--claude`, `--codex`, `--gemini`, `--cursor`, `--opencode`, `--amp`, `--muse`, `--cline`, `--augment`, `--copilot-cli`, `--deepseek-harness`, `--kimi`, `--qwen`, `--roocode`, `--kilo`, `--kilocode`, `--droid`, `--openclaw`, `--pi`, `--mux`, `--ribhu`, `--chitragupta`, `--grok`, `--custom`, `--synthetic` (repeatable)
+- Provider: `--claude`, `--codex`, `--gemini`, `--cursor`, `--opencode`, `--amp`, `--muse`, `--cline`, `--augment`, `--copilot-cli`, `--deepseek-harness`, `--kimi`, `--qwen`, `--roocode`, `--kilo`, `--kilocode`, `--droid`, `--openclaw`, `--pi`, `--mux`, `--ribhu`, `--chitragupta`, `--grok`, `--custom`, `--synthetic` (repeatable). Antigravity has no filter flag in
+  1.23.0; its usage is in the unfiltered totals.
 - Output: `--json`, `--light` (skip pricing and the catalog refresh for this command; the daemon still refreshes on its own)
 
 ## Backup, snapshot & cleanup
@@ -79,4 +95,6 @@ tokmeter backfill --codex --days 30    # add one tool's missing usage to sealed 
 changed on that day, contain a real token count, and fed nothing into the
 ledger — the sign that a tool started writing somewhere tokmeter doesn't read
 yet. It exits with code 2 when it finds any. The daemon runs the same check
-after every day seals and shows a warning.
+after every day seals and shows a warning. Since 1.22.5 it also flags a tool
+database that was written on a day but gave no record dated that day — the sign
+that the tool changed its storage format.

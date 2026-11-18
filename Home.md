@@ -5,7 +5,9 @@
 Tokmeter reads the session files your AI coding agents already write to disk and
 turns them into token and cost totals by project, model, provider, and day —
 across 24 agents and editors, including Claude Code, Codex, Gemini CLI and Cursor. It
-sends no credentials and no telemetry, and there's no account. Your usage data stays on
+sends no telemetry and there's no account. The one command that sends a credential
+is the opt-in `tokmeter cursor sync`, which passes the session the Cursor app already
+holds to cursor.com to download your own usage export. Your usage data stays on
 your machine. It does download public price catalogs, automatically about daily through
 the daemon, and the macOS app checks for updates. See
 [Security and privacy](https://github.com/sriinnu/tokmeter/blob/main/docs/security.md).

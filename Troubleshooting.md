@@ -56,6 +56,34 @@ Codex Desktop and Antigravity came back empty. 1.16.0 uses Node's built-in
 once with `tokmeter backfill --opencode --days 40` (adds only that tool; others
 untouched).
 
+### Antigravity shows 0 tokens
+
+Fixed in 1.23.0. Antigravity 2.x (IDE and CLI) keeps each conversation in its
+own database under `~/.gemini/antigravity/` and `~/.gemini/antigravity-cli/`.
+Tokmeter only read the older session summaries, which hold no token counts, so
+every Antigravity call counted 0. Each call now counts with its input, cache
+read, thinking and response tokens and the model it used. Days that sealed
+before you upgraded keep 0 for Antigravity; 1.23.0 has no `--antigravity` flag
+for a one-tool `backfill`. Some Antigravity model names have no price in the
+catalog yet (`gemini-4-argon-trial`, `gemini-3.8-flash-n`,
+`claude-opus-5-5-medium`, `claude-opus-4-6-thinking`): their tokens count, and
+they show unpriced.
+
+### OpenCode usage stopped after OpenCode updated
+
+Fixed in 1.22.5. OpenCode's session update moved its messages to new tables
+(`session_message`), so every model used through OpenCode since then was
+missing. After upgrading, fill sealed days once with
+`tokmeter backfill --opencode --days 30`.
+
+### Cursor shows 0 tokens
+
+Cursor 3.11 writes no token counts locally. Since 1.22.0 tokmeter records each
+Cursor agent turn through a stop hook (`tokmeter cursor-hook status`), but those
+turns are not counted yet, until they've been checked against a live Cursor
+turn. Cursor's cloud agents run server-side and are invisible locally.
+`tokmeter cursor sync` (opt-in) downloads your own usage export from cursor.com.
+
 ### Kimi Code usage is missing
 
 Fixed in 1.18.0. Only the old Kimi CLI folder (`~/.kimi`) was read; the Kimi
