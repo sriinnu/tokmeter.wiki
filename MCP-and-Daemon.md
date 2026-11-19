@@ -45,7 +45,7 @@ clients must do the same and must not log it.
 | `/api/live` | Current bounded live aggregate |
 | `/api/stats`, `/api/daily`, `/api/models`, `/api/providers`, `/api/projects`, `/api/sessions` | Scoped aggregates |
 | `/api/statbar-signals` | Burn rate, cache hit, pace, billing window |
-| `/api/quota` | Plan windows per agent (Codex weekly, Claude Code 5h and 7d): used %, reset time, and whether the current pace runs out first |
+| `/api/quota` | Plan windows per agent (Codex weekly, Claude Code 5h and 7d, Grok Bot weekly): used %, reset time, and whether the current pace runs out first |
 | `/api/coverage` | The last week's coverage reports: session files that changed on a sealed day and fed no usage (1.17.0+) |
 | `/api/rates` | Per-model $/M rates (input, output, cache read/write) with the price source and any price warning; `?scope=all` for every model with usage |
 | `/api/today-models` | Today's per-model split |

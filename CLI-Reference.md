@@ -8,7 +8,7 @@ tokmeter daily           # day-by-day
 tokmeter stats           # summary stats
 tokmeter digest          # narrative report card (--period today|week|month)
 tokmeter pricing <model> # price lookup
-tokmeter quota           # plan windows: Codex weekly, Claude Code 5h/7d, reset time, pace
+tokmeter quota           # plan windows: Codex weekly, Claude Code 5h/7d, Grok Bot weekly; reset time, pace
 tokmeter alias list      # merge, rename, tag or hide projects (set/merge/tag/hide/suggest)
 tokmeter config list     # knobs in ~/.tokmeter/config.json (get/set/reset/path)
 ```
@@ -51,8 +51,10 @@ them; they're also available as `tokmeter-mcp <command>`.
 
 - Scope: `--today`, `--week`, `--month`, `--since YYYY-MM-DD --until YYYY-MM-DD`, `--older-than 30d|2w|1m`, `--year N`
 - Project: `--project NAME` (substring)
-- Provider: `--claude`, `--codex`, `--gemini`, `--cursor`, `--opencode`, `--amp`, `--muse`, `--cline`, `--augment`, `--copilot-cli`, `--deepseek-harness`, `--kimi`, `--qwen`, `--roocode`, `--kilo`, `--kilocode`, `--droid`, `--openclaw`, `--pi`, `--mux`, `--ribhu`, `--chitragupta`, `--grok`, `--custom`, `--synthetic` (repeatable). Antigravity has no filter flag in
-  1.23.0; its usage is in the unfiltered totals.
+- Provider: `--claude`, `--codex`, `--gemini`, `--cursor`, `--opencode`, `--amp`, `--muse`, `--cline`, `--augment`, `--copilot-cli`, `--deepseek-harness`, `--kimi`, `--qwen`, `--roocode`, `--kilo`, `--kilocode`, `--droid`, `--openclaw`, `--pi`, `--mux`, `--ribhu`, `--chitragupta`, `--grok`, `--custom`, `--synthetic`, `--antigravity`, `--zed`, `--vscode-copilot`,
+  `--codex-desktop` (repeatable; every provider has one since 1.23.1). An unknown option
+  is an error (exit 2) since 1.23.1; before that it was ignored and the totals came out
+  unfiltered.
 - Output: `--json`, `--light` (skip pricing and the catalog refresh for this command; the daemon still refreshes on its own)
 
 ## Backup, snapshot & cleanup

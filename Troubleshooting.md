@@ -63,8 +63,8 @@ own database under `~/.gemini/antigravity/` and `~/.gemini/antigravity-cli/`.
 Tokmeter only read the older session summaries, which hold no token counts, so
 every Antigravity call counted 0. Each call now counts with its input, cache
 read, thinking and response tokens and the model it used. Days that sealed
-before you upgraded keep 0 for Antigravity; 1.23.0 has no `--antigravity` flag
-for a one-tool `backfill`. Some Antigravity model names have no price in the
+before you upgraded keep 0 for Antigravity; from 1.23.1,
+`tokmeter backfill --antigravity --days N` adds only Antigravity's slice to them. Some Antigravity model names have no price in the
 catalog yet (`gemini-4-argon-trial`, `gemini-3.8-flash-n`,
 `claude-opus-5-5-medium`, `claude-opus-4-6-thinking`): their tokens count, and
 they show unpriced.
@@ -128,3 +128,12 @@ newest event time decides that, not its modification time or path date.
 
 A registry search lists every published version oldest-first; the newest
 `active` entry is the latest. Don't read the first row as "current."
+
+### Grok Bot shows a plan % but no tokens
+
+Expected. Grok Bot keeps no token, model or cost data on disk; its only usage
+signal is the weekly plan meter it caches. From 1.23.1 `tokmeter quota` and the
+bar show that meter (used %, reset time, how old the reading is), labelled
+"vendor plan meter: no token data". Tokmeter reads only that one cache file and
+never opens anything else in Grok Bot's folder. A reading whose week has reset
+shows as expired until Grok Bot refreshes it.
