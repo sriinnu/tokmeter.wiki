@@ -13,6 +13,21 @@ tokmeter alias list      # merge, rename, tag or hide projects (set/merge/tag/hi
 tokmeter config list     # knobs in ~/.tokmeter/config.json (get/set/reset/path)
 ```
 
+## Receipts, Git usage, and status feeds
+
+```sh
+tokmeter receipt --today --style thermal
+tokmeter receipt --week --style broadsheet --svg receipt.svg
+tokmeter git --markdown
+tokmeter bar --format tmux
+tokmeter bar --snippet waybar
+```
+
+Receipts omit project paths by default. `tokmeter git` estimates recorded
+usage for the current repository within a branch's commit window.
+`tokmeter bar` feeds terminal and desktop status bars on macOS, Linux, and
+Windows.
+
 ## Cursor
 
 ```sh

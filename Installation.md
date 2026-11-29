@@ -91,3 +91,14 @@ Or download `TokmeterBar-<version>.zip` from
 [GitHub Releases](https://github.com/sriinnu/tokmeter/releases) and move it to
 `/Applications`. The app auto-updates via Sparkle from a signed appcast. It needs
 Node.js 22+ with npx for the local daemon.
+
+### Read a day in the Hub
+
+Open the menu bar popover and press **⌘H** to open the Hub. In **Overview**,
+find **365-day activity**. Switch between **Tokens** and **Estimated API cost**,
+and use **All projects** or **All agents** to narrow the view. Select a day
+to see its totals and breakdowns by **Projects**, **Agents**, and **Models**.
+
+Some older saved days have totals without enough detail to combine filters.
+The Hub shows when that detail isn't available. If the heatmap can't load
+after upgrading the app, update and restart the daemon using the steps above.

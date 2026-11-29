@@ -24,6 +24,13 @@ npx -y @sriinnu/tokmeter --today
 - **[Troubleshooting](Troubleshooting)** — daemon, bar updates, "shrinking" history
 - **[FAQ](FAQ)**
 
+## Recent releases
+
+- [1.28.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.28.0) adds a [365-day activity heatmap and day breakdown](Installation#read-a-day-in-the-hub) to the macOS Hub.
+- [1.27.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.27.0) shows which models contributed to each project's usage in the menu bar, Hub, and local web dashboard.
+- [1.26.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.26.0) adds shareable receipts, branch and PR usage estimates, and an ambient terminal status feed.
+- [1.25.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.25.0) adds customizable Claude Code statusline skins and layouts.
+
 ## Canonical docs (in the repo)
 
 The repository is the source of truth; these pages summarize and link into it.
