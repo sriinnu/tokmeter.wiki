@@ -24,6 +24,13 @@ It's an estimate. Where a tool reports its own cost, that's used; otherwise cost
 is derived from token counts and a public price catalog. Long-context tiers,
 negotiated rates, and subscription plans aren't modeled.
 
+**Should I add subagent usage to the total?**
+No. A project with 100,000 tokens and 30,000 attributed to subagents used
+100,000 tokens in all. From 1.29.0, Tokmeter shows that subset by project and
+model. It uses cost for the share when prices are available. If some calls
+lack a price and token counts are available, it uses tokens. In that case
+the example shows 30%.
+
 **Why doesn't updating prices change yesterday's cost?**
 Sealed days are a ledger, frozen at the prices of the day they sealed. Only today
 reprices when the catalog updates (since 1.15.0, also when your

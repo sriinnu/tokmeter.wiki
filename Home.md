@@ -26,6 +26,7 @@ npx -y @sriinnu/tokmeter --today
 
 ## Recent releases
 
+- [1.29.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.0) shows the [subagent share](FAQ) of a project or model’s usage. Antigravity effort variants now appear under the same model.
 - [1.28.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.28.0) adds a [365-day activity heatmap and day breakdown](Installation#read-a-day-in-the-hub) to the macOS Hub.
 - [1.27.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.27.0) shows which models contributed to each project's usage in the menu bar, Hub, and local web dashboard.
 - [1.26.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.26.0) adds shareable receipts, branch and PR usage estimates, and an ambient terminal status feed.

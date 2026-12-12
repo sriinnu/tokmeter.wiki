@@ -64,10 +64,15 @@ Tokmeter only read the older session summaries, which hold no token counts, so
 every Antigravity call counted 0. Each call now counts with its input, cache
 read, thinking and response tokens and the model it used. Days that sealed
 before you upgraded keep 0 for Antigravity; from 1.23.1,
-`tokmeter backfill --antigravity --days N` adds only Antigravity's slice to them. Some Antigravity model names have no price in the
-catalog yet (`gemini-4-argon-trial`, `gemini-3.8-flash-n`,
-`claude-opus-5-5-medium`, `claude-opus-4-6-thinking`): their tokens count, and
-they show unpriced.
+`tokmeter backfill --antigravity --days N` adds only Antigravity's slice to them. A model without a catalog price still contributes tokens.
+
+### Why did some Antigravity model rows merge?
+
+From [1.29.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.0),
+Tokmeter groups effort variants and routing aliases under the base model.
+For example, `gemini-4-hydrogen-tiered-high` appears under `gemini-4-hydrogen`.
+If the same call appears in both a parent and a subagent conversation,
+Tokmeter counts it once and attributes it to the parent.
 
 ### OpenCode usage stopped after OpenCode updated
 
