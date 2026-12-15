@@ -26,6 +26,7 @@ npx -y @sriinnu/tokmeter --today
 
 ## Recent releases
 
+- [1.29.1](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.1) keeps the menu bar up to date while it’s connected. Dashboard and status line reads reuse recent cost calculations. See [how refresh works](FAQ).
 - [1.29.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.0) shows the [subagent share](FAQ) of a project or model’s usage. Antigravity effort variants now appear under the same model.
 - [1.28.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.28.0) adds a [365-day activity heatmap and day breakdown](Installation#read-a-day-in-the-hub) to the macOS Hub.
 - [1.27.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.27.0) shows which models contributed to each project's usage in the menu bar, Hub, and local web dashboard.
@@ -36,7 +37,7 @@ npx -y @sriinnu/tokmeter --today
 
 The repository is the source of truth; these pages summarize and link into it.
 
-- [MCP tool reference](https://github.com/sriinnu/tokmeter/blob/main/docs/mcp-tools.md) — all 22 `tokmeter_` tools, all read-only
+- [MCP tool reference](https://github.com/sriinnu/tokmeter/blob/main/docs/mcp-tools.md) — the read-only `tokmeter_` tools
 - [How the numbers work](https://github.com/sriinnu/tokmeter/blob/main/docs/how-the-numbers-work.md) — bucket semantics, where estimates enter
 - [Backup, snapshot & restore](https://github.com/sriinnu/tokmeter/blob/main/docs/backup-restore.md) — the confirmation/backup model
 - [Consuming tokmeter](https://github.com/sriinnu/tokmeter/blob/main/docs/consuming-tokmeter.md) — integration guidance

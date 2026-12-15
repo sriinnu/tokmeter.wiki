@@ -31,6 +31,13 @@ model. It uses cost for the share when prices are available. If some calls
 lack a price and token counts are available, it uses tokens. In that case
 the example shows 30%.
 
+**When does the menu bar pick up new activity?**
+Starting in 1.29.1, the daemon scans for changes at the configured interval
+while the menu bar or another live client is subscribed. You can leave the
+menu closed. A new Codex entry counts toward the day in your local time zone.
+If the numbers stop moving, run `tokmeter-mcp daemon status` to check the
+daemon, then compare `tokmeter daily` with the menu bar.
+
 **Why doesn't updating prices change yesterday's cost?**
 Sealed days are a ledger, frozen at the prices of the day they sealed. Only today
 reprices when the catalog updates (since 1.15.0, also when your
