@@ -35,6 +35,11 @@ the example shows 30%.
 Starting in 1.29.1, the daemon scans for changes at the configured interval
 while the menu bar or another live client is subscribed. You can leave the
 menu closed. A new Codex entry counts toward the day in your local time zone.
+
+In 1.29.2, Tokmeter checks up to 64 modification times at once for each list
+of session files. Separate lists can run in parallel. This helps the daemon
+answer menu bar requests during scans. The refresh interval stays the same.
+
 If the numbers stop moving, run `tokmeter-mcp daemon status` to check the
 daemon, then compare `tokmeter daily` with the menu bar.
 

@@ -26,6 +26,7 @@ npx -y @sriinnu/tokmeter --today
 
 ## Recent releases
 
+- [1.29.2](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.2) limits concurrent file checks to reduce menu bar delays during large scans. [How refresh works](FAQ)
 - [1.29.1](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.1) keeps the menu bar up to date while it’s connected. Dashboard and status line reads reuse recent cost calculations. See [how refresh works](FAQ).
 - [1.29.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.0) shows the [subagent share](FAQ) of a project or model’s usage. Antigravity effort variants now appear under the same model.
 - [1.28.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.28.0) adds a [365-day activity heatmap and day breakdown](Installation#read-a-day-in-the-hub) to the macOS Hub.
