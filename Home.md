@@ -26,6 +26,7 @@ npx -y @sriinnu/tokmeter --today
 
 ## Recent releases
 
+- [1.29.3](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.3) applies [context pricing](FAQ) per request, keeps the menu responsive during SQLite reads and counts simultaneous OpenCode and Kilo CLI messages separately when their IDs differ.
 - [1.29.2](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.2) limits concurrent file checks to reduce menu bar delays during large scans. [How refresh works](FAQ)
 - [1.29.1](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.1) keeps the menu bar up to date while it’s connected. Dashboard and status line reads reuse recent cost calculations. See [how refresh works](FAQ).
 - [1.29.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.0) shows the [subagent share](FAQ) of a project or model’s usage. Antigravity effort variants now appear under the same model.

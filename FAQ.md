@@ -20,9 +20,26 @@ health. Upgrade and restart the daemon; an older daemon process keeps its old
 behavior until it exits. This is a local access control, not a system sandbox.
 
 **Is the cost a bill?**
-It's an estimate. Where a tool reports its own cost, that's used; otherwise cost
-is derived from token counts and a public price catalog. Long-context tiers,
-negotiated rates, and subscription plans aren't modeled.
+Tokmeter uses reported costs where available. Otherwise it estimates API cost
+from token counts and public prices. A subscription, negotiated rate or
+service tier can change what you pay.
+
+**How do long requests affect cost?**
+From 1.29.3, when Kosha lists context tiers, Tokmeter picks a price for each
+request using uncached input, cache reads and cache writes. One-hour writes
+already count toward total writes. Output and reasoning do not affect the tier.
+
+For a rate that applies above 272,000 tokens, a single 300,000-token input
+qualifies. Two 150,000-token inputs both stay at the base rate. A rebuild
+uses the saved tiers for that day. Older flat-rate days keep their prices.
+
+**Why can the model advisor show a different price from the menu bar?**
+`tokmeter routes --project <name>` uses today's requests for one project. The
+menu bar compares today's requests across projects. Both apply context tiers
+when the full set of requests is available. The MCP tool
+`tokmeter_model_advisor` reads period totals, which omit request sizes and the
+split between short and one-hour cache writes. It labels its projection as a
+base-rate estimate. These comparisons use peak rates.
 
 **Should I add subagent usage to the total?**
 No. A project with 100,000 tokens and 30,000 attributed to subagents used
@@ -40,8 +57,17 @@ In 1.29.2, Tokmeter checks up to 64 modification times at once for each list
 of session files. Separate lists can run in parallel. This helps the daemon
 answer menu bar requests during scans. The refresh interval stays the same.
 
+In 1.29.3, the daemon can answer requests between batches of SQLite rows.
+For OpenCode and Kilo CLI, it can reuse the previous read while the database
+and its write-ahead log stay unchanged.
+
 If the numbers stop moving, run `tokmeter-mcp daemon status` to check the
 daemon, then compare `tokmeter daily` with the menu bar.
+
+**Can two calls count if they have the same timestamp and token usage?**
+Yes. From 1.29.3, Tokmeter counts OpenCode and Kilo CLI messages with different
+IDs separately. Reading the same message again still counts it once. Older
+records without IDs keep the previous matching rules.
 
 **Why doesn't updating prices change yesterday's cost?**
 Sealed days are a ledger, frozen at the prices of the day they sealed. Only today

@@ -15,7 +15,7 @@ All tools are prefixed `tokmeter_`. Start with `tokmeter_pulse` — it answers m
 "what am I spending" questions in one call. Full list grouped by purpose:
 [MCP tool reference](https://github.com/sriinnu/tokmeter/blob/main/docs/mcp-tools.md).
 
-**Every MCP tool is read-only.** All 24 tools in 1.29.2 declare `readOnlyHint: true`. An agent
+**Every MCP tool is read-only.** All 24 tools in 1.29.3 declare `readOnlyHint: true`. An agent
 can preview a cleanup with `tokmeter_cleanup_preview` and list backups with
 `tokmeter_backups`, but deleting and restoring are not available over MCP or the
 daemon: the user runs `tokmeter cleanup` or `tokmeter restore` in a terminal, or
