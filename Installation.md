@@ -8,9 +8,10 @@ Requires **Node.js 22+**. Two sources need a little more:
 - DeepSeek Harness compresses its logs with zstd and needs **22.15+**. On older
   Node its compressed sessions are skipped, with a warning naming how many.
 
-Tokmeter sends no provider credentials. Pricing downloads public catalogs, and
-`--light` skips that for one command. The daemon refreshes them on its own about
-daily whatever `--light` says. See
+Tokmeter collects **zero telemetry, zero analytics, and zero crash reports**, and
+sends no provider credentials for reading or pricing usage. Pricing downloads public
+catalogs, and `--light` skips that for one command. The daemon refreshes them on its
+own about daily whatever `--light` says. See
 [Security and privacy](https://github.com/sriinnu/tokmeter/blob/main/docs/security.md).
 
 ## Try it without installing
@@ -102,3 +103,14 @@ to see its totals and breakdowns by **Projects**, **Agents**, and **Models**.
 Some older saved days have totals without enough detail to combine filters.
 The Hub shows when that detail isn't available. If the heatmap can't load
 after upgrading the app, update and restart the daemon using the steps above.
+
+### Themes, Hub Agents, and `--demo` *(source / next release)*
+
+Themes are curated into eight flagship choices in four pairs: Pro Dark (**Terminal**,
+**Carbon**), Editorial Light (**Paper**, **Index**), Instruments (**Deck**, **Rams**),
+and Celestial (**Surya**, **Soma**, with optional sunrise/sunset Auto Day/Night).
+Previously saved retired themes migrate automatically to the closest flagship theme.
+The Hub adds an **Agents** tab showing strictly attested parent/subagent attribution
+trees, cache efficiency, and cost per response. Running `TokmeterBar --demo` opens
+an isolated offline preview using synthetic fixtures with zero daemon or saved
+preference access.

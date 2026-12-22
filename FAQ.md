@@ -1,14 +1,27 @@
 # FAQ
 
 **Does any data leave my machine?**
-Your usage data doesn't. Tokmeter reads session files your agents already wrote, and
-sends no credentials and no telemetry. There's no account.
+Your usage data doesn't. Tokmeter reads session files your agents already wrote,
+collects **zero telemetry, zero analytics, and zero crash reports**, sends no
+credentials for reading or pricing usage, and requires no account.
 
-It does make requests. It downloads public price catalogs, and the daemon refreshes
-them on its own about daily. `--light` skips pricing for one command and doesn't affect
-the daemon. The macOS app also checks GitHub for app updates (Sparkle).
+Four narrow, non-usage requests exist:
+
+- **Public price catalogs (automatic, keyless):** the daemon refreshes them on its own
+  about daily. `--light` skips pricing for one command and doesn't affect the daemon.
+- **macOS app updates & bootstrap:** release builds check GitHub through Sparkle
+  (`SUSendProfileInfo` disabled, so no hardware or OS profile is sent), and
+  `TokmeterBar` invokes `npx` against `registry.npmjs.org` only when the matching
+  `@sriinnu/tokmeter-mcp` version isn't cached locally.
+- **Cursor billing export (opt-in):** `tokmeter cursor sync` runs only when you invoke
+  it and sends your existing Cursor session cookie to `cursor.com` only.
+- **Celestial sunrise/sunset location (opt-in, RAM only):** clicking **Use My
+  Location** for `Surya`/`Soma` asks macOS Core Location once, rounds coordinates to
+  `0.01°` (~1.1 km), keeps them in memory for the current session only, and never
+  persists or transmits them.
+
 [Security and privacy](https://github.com/sriinnu/tokmeter/blob/main/docs/security.md)
-lists the hosts.
+lists the hosts and how to verify.
 
 A separately installed kosha MCP server or CLI can use your API keys and write to the
 same price file. Tokmeter doesn't control that, and it never sends those keys itself.
@@ -48,6 +61,19 @@ model. It uses cost for the share when prices are available. If some calls
 lack a price and token counts are available, it uses tokens. In that case
 the example shows 30%.
 
+**How does Hub Agents / subagent attribution work?** *(coming in the next release, `CACHE_VERSION 40`)*
+Tokmeter builds parent/subagent attribution trees only from fields directly attested
+in local session files and sidecar metadata. Each API response is counted once with
+root precedence, and missing team, swarm, or role labels stay blank rather than being
+fabricated. Attested coverage includes Claude Code (including flat `spawnDepth: 2`
+`.meta.json` `parentAgentId` and nested `subagents/` up to depth 9), Codex
+(`source.subagent.other` fallback), Antigravity, OpenCode/Kilo (`session`,
+`session_v2`, and legacy `storage/session` `parent_id`, ignoring message-level
+`parentID`), DeepSeek Harness (`parentSession`, `delegationDepth`, and
+`agentPreset`), Ribhu/Sabha/CustomSource (skipping dot-directories like `.receipts/`
+and mapping canonical group fields), Cursor (`composerData.subagentInfo`), and Kimi
+Code (`state.agents`).
+
 **When does the menu bar pick up new activity?**
 Starting in 1.29.1, the daemon scans for changes at the configured interval
 while the menu bar or another live client is subscribed. You can leave the
@@ -60,6 +86,13 @@ answer menu bar requests during scans. The refresh interval stays the same.
 In 1.29.3, the daemon can answer requests between batches of SQLite rows.
 For OpenCode and Kilo CLI, it can reuse the previous read while the database
 and its write-ahead log stay unchanged.
+
+*(Coming in the next release)* On the packaged Node daemon, Antigravity SQLite
+conversation reads run in a worker, and unfiltered `GET /api/daily` (plus warmed
+`GET /api/summary`) can serve the last completed snapshot for the current local day
+while a refresh runs, tagged with `X-Tokmeter-Computed-At`, `X-Tokmeter-Refreshing`,
+and `X-Tokmeter-Refresh-Failed`. Unfiltered `tokmeter daily` passes `?fresh=true` so
+CLI output still waits for the latest refresh.
 
 If the numbers stop moving, run `tokmeter-mcp daemon status` to check the
 daemon, then compare `tokmeter daily` with the menu bar.
@@ -93,12 +126,14 @@ rate. Which upstream OpenRouter used isn't on disk, so OpenRouter is priced at
 its list rate.
 
 **Which agents are supported?**
-24 agents and editors have a built-in parser, including Claude Code, Codex, Gemini
+25 agents and editors have a built-in parser, including Claude Code, Codex, Gemini
 CLI, Cursor, OpenCode, Amp, Muse, Cline, Augment, Copilot CLI, Kimi CLI and Kimi
-Code, Qwen, Roo, Kilo, Droid, Zed and DeepSeek Harness. That counts Codex CLI and
-Desktop separately, and Kilo Code and Kilo CLI separately.
+Code, Qwen, Roo, Kilo, Droid, Zed, DeepSeek Harness and Ribhu *(zero-config built-in
+coming in the next release)*. That counts Codex CLI and Desktop separately, and Kilo
+Code and Kilo CLI separately.
 An agent with no built-in parser can register a path and emit a usage line via
-`customSources`; Ribhu and Chitragupta are tracked this way.
+`customSources`; Chitragupta and Grok are tracked this way (legacy `ribhu`
+`customSources` entries are still read once without double-counting).
 
 **Can I delete old session data safely?**
 Yes — `tokmeter cleanup` always backs up first, and an empty filter, which

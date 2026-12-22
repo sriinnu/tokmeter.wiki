@@ -4,12 +4,17 @@
 
 Tokmeter reads the session files your AI coding agents already write to disk and
 turns them into token and cost totals by project, model, provider, and day —
-across 24 agents and editors, including Claude Code, Codex, Gemini CLI and Cursor. It
-sends no telemetry and there's no account. The one command that sends a credential
-is the opt-in `tokmeter cursor sync`, which passes the session the Cursor app already
-holds to cursor.com to download your own usage export. Your usage data stays on
-your machine. It does download public price catalogs, automatically about daily through
-the daemon, and the macOS app checks for updates. See
+across 25 agents and editors, including Claude Code, Codex, Gemini CLI, Cursor, and
+Ribhu. It
+collects **zero telemetry, zero analytics, and zero crash reports**, and there's no
+account. Your usage data stays on your machine. The one command that sends a
+credential is the opt-in `tokmeter cursor sync`, which passes the session the Cursor
+app already holds to cursor.com to download your own usage export. It downloads
+public price catalogs automatically about daily through the daemon (`--light` skips
+that for one command). The macOS app checks GitHub via Sparkle (no system profile
+sent), runs `npx` against `registry.npmjs.org` only when the matching
+`@sriinnu/tokmeter-mcp` version isn't cached, and offers optional single-shot Core
+Location for `Surya`/`Soma` sunrise/sunset (rounded to `0.01°` in RAM only). See
 [Security and privacy](https://github.com/sriinnu/tokmeter/blob/main/docs/security.md).
 
 ```sh

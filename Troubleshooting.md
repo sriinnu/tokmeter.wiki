@@ -113,6 +113,12 @@ isn't running and is being started. If it stays stale, run
 `tokmeter-mcp daemon install-agent` once: older LaunchAgents ran the daemon in
 macOS's throttled Background class.
 
+*(Coming in the next release)* `statusline` pushes session updates over HTTP
+`POST /api/session-push` (falling back to WebSocket on older daemons returning
+`404`) and writes per-session `ctx-*.json` turn files only when `session_id` is
+present. To remove older orphan cache files left by earlier versions:
+`find ~/.cache/tokmeter/statusline -name 'ctx-*.json' ! -name 'ctx-world-*' -mtime +1 -delete`.
+
 ### Claude Code runs a missing `danger-guard.sh` / `network-guard.sh` hook
 
 `tokmeter-mcp install-hooks` and `install-all` in releases up to 1.19.3 added
@@ -127,7 +133,21 @@ Don't use the old version's `uninstall-hooks`: it deleted every hook in
 Don't call a full scan in a loop — read the daemon (`127.0.0.1:9877`) or MCP
 server instead. Editing or re-saving old transcripts bumps their modification time
 and can make the daemon re-read them. It won't add usage to today, because a file's
-newest event time decides that, not its modification time or path date.
+newest event time decides that, not its modification time or path date. On source /
+the next release, the daemon skips idle `state.json` fsync writes when nothing
+changed, and `TokmeterBar` pauses hidden animations and isolates day/night updates
+for near-zero idle CPU. It also guards its 5-second color-signal timer,
+background refresh snapshots, and Hub `YearHeatmap` against redundant SwiftUI
+redraws when values haven't changed.
+
+### Surya / Soma "Use My Location"
+
+By default, `Surya` and `Soma` estimate sunrise and sunset offline from your macOS
+timezone (`TimeZone.current`). Clicking **Use My Location** triggers a single Core
+Location fix (`kCLLocationAccuracyThreeKilometers`), rounded to `0.01°` (~1.1 km) and
+kept in memory for the current session only. It is never written to disk or
+`UserDefaults` and never sent off your machine, so Tokmeter asks again after a
+relaunch if you want location-based solar times.
 
 ### The MCP registry shows an old version
 

@@ -41,9 +41,11 @@ clients must do the same and must not log it.
 | `/api/ready` | Whether the warm core finished loading |
 | `/api/quick` | Lifetime totals + live signals — cheapest poll |
 | `/api/today` | Today's totals and per-project split |
-| `/api/summary` | The full `TokmeterSummary` |
+| `/api/summary` | The full `TokmeterSummary` (serves warmed snapshot while refreshing, with `X-Tokmeter-Refreshing`) |
+| `/api/bar-snapshot` | Combined snapshot for the macOS bar and Hub, including `agents` and refresh status *(source / next release)* |
+| `/api/agents` | Strictly attested parent/subagent attribution tree (`?scope=today\|recent`) *(source / next release)* |
 | `/api/live` | Current bounded live aggregate |
-| `/api/stats`, `/api/daily`, `/api/models`, `/api/providers`, `/api/projects`, `/api/sessions` | Scoped aggregates |
+| `/api/stats`, `/api/daily`, `/api/models`, `/api/providers`, `/api/projects`, `/api/sessions` | Scoped aggregates (`GET /api/daily` supports `?fresh=true` and emits `X-Tokmeter-Computed-At`, `X-Tokmeter-Refreshing`, and `X-Tokmeter-Refresh-Failed` on source / next release) |
 | `/api/statbar-signals` | Burn rate, cache hit, pace, billing window |
 | `/api/quota` | Plan windows per agent (Codex weekly, Claude Code 5h and 7d, Grok Bot weekly): used %, reset time, and whether the current pace runs out first |
 | `/api/coverage` | The last week's coverage reports: session files that changed on a sealed day and fed no usage (1.17.0+) |
@@ -60,7 +62,7 @@ These change something, so they're POST only and need the token too:
 
 | Endpoint | Does |
 | --- | --- |
-| `/api/rescan` | Rescan session files |
+| `/api/rescan` | Rescan session files (keeps `X-Tokmeter-Refreshing: true` until the follow-up core refresh finishes on source / next release) |
 | `/api/update-pricing` | Refresh the price catalogs |
 | `/api/antigravity-live/fetch` | Read Antigravity's status once, whatever `daemon.antigravityLivePolling` says |
 

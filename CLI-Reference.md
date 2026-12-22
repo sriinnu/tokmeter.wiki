@@ -26,7 +26,9 @@ tokmeter bar --snippet waybar
 Receipts omit project paths by default. `tokmeter git` estimates recorded
 usage for the current repository within a branch's commit window.
 `tokmeter bar` feeds terminal and desktop status bars on macOS, Linux, and
-Windows.
+Windows; *(source / next release)* it queries the daemon directly over a single
+HTTP call without spinning up full core parsers (`5.8–16.3 ms` daemon query;
+`~122 ms` CLI wall-clock including Node 26 startup floor of `~57–59 ms`).
 
 ## Cursor
 
@@ -58,9 +60,11 @@ tokmeter uninstall-cron  # remove it
 `pricing-audit` are in `tokmeter --help` since 1.21.0. `routes` accepts
 `--project` and `--json`.
 
-`live`, `statusline`, `daemon`, `install-mcp`, `install-statusline` and
-`editors` are forwarded to `@sriinnu/tokmeter-mcp`, so install that package for
-them; they're also available as `tokmeter-mcp <command>`.
+`live`, `statusline`, `slash <cmd>`, `daemon`, `install-mcp`, `install-statusline`,
+`install-plugin`, `uninstall-plugin` and `editors` belong to `@sriinnu/tokmeter-mcp`;
+most are also forwarded from `tokmeter` and available as `tokmeter-mcp <command>`.
+Unfiltered `tokmeter daily` passes `?fresh=true` to the daemon so CLI reports wait
+for an in-progress refresh *(source / next release)*.
 
 ## Filters
 
