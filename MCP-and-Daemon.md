@@ -15,7 +15,7 @@ All tools are prefixed `tokmeter_`. Start with `tokmeter_pulse` — it answers m
 "what am I spending" questions in one call. Full list grouped by purpose:
 [MCP tool reference](https://github.com/sriinnu/tokmeter/blob/main/docs/mcp-tools.md).
 
-**Every MCP tool is read-only.** All 24 tools in 1.29.3 declare `readOnlyHint: true`. An agent
+**Every MCP tool is read-only.** All 24 tools in 1.30.0 declare `readOnlyHint: true`. An agent
 can preview a cleanup with `tokmeter_cleanup_preview` and list backups with
 `tokmeter_backups`, but deleting and restoring are not available over MCP or the
 daemon: the user runs `tokmeter cleanup` or `tokmeter restore` in a terminal, or
@@ -42,10 +42,10 @@ clients must do the same and must not log it.
 | `/api/quick` | Lifetime totals + live signals — cheapest poll |
 | `/api/today` | Today's totals and per-project split |
 | `/api/summary` | The full `TokmeterSummary` (serves warmed snapshot while refreshing, with `X-Tokmeter-Refreshing`) |
-| `/api/bar-snapshot` | Combined snapshot for the macOS bar and Hub, including `agents` and refresh status *(source / next release)* |
-| `/api/agents` | Strictly attested parent/subagent attribution tree (`?scope=today\|recent`) *(source / next release)* |
+| `/api/bar-snapshot` | Combined snapshot for the macOS bar and Hub, including `agents` and refresh status (1.30.0+) |
+| `/api/agents` | Strictly attested parent/subagent attribution tree (`?scope=today\|recent`, 1.30.0+) |
 | `/api/live` | Current bounded live aggregate |
-| `/api/stats`, `/api/daily`, `/api/models`, `/api/providers`, `/api/projects`, `/api/sessions` | Scoped aggregates (`GET /api/daily` supports `?fresh=true` and emits `X-Tokmeter-Computed-At`, `X-Tokmeter-Refreshing`, and `X-Tokmeter-Refresh-Failed` on source / next release) |
+| `/api/stats`, `/api/daily`, `/api/models`, `/api/providers`, `/api/projects`, `/api/sessions` | Scoped aggregates (`GET /api/daily` supports `?fresh=true` and emits `X-Tokmeter-Computed-At`, `X-Tokmeter-Refreshing`, and `X-Tokmeter-Refresh-Failed` since 1.30.0) |
 | `/api/statbar-signals` | Burn rate, cache hit, pace, billing window |
 | `/api/quota` | Plan windows per agent (Codex weekly, Claude Code 5h and 7d, Grok Bot weekly): used %, reset time, and whether the current pace runs out first |
 | `/api/coverage` | The last week's coverage reports: session files that changed on a sealed day and fed no usage (1.17.0+) |
@@ -62,7 +62,8 @@ These change something, so they're POST only and need the token too:
 
 | Endpoint | Does |
 | --- | --- |
-| `/api/rescan` | Rescan session files (keeps `X-Tokmeter-Refreshing: true` until the follow-up core refresh finishes on source / next release) |
+| `/api/rescan` | Rescan session files (keeps `X-Tokmeter-Refreshing: true` until the follow-up core refresh finishes since 1.30.0) |
+| `/api/session-push` | HTTP-first live session push from `statusline` (64 KiB cap, `204`, 1.30.0+; falls back to WS on `404`) |
 | `/api/update-pricing` | Refresh the price catalogs |
 | `/api/antigravity-live/fetch` | Read Antigravity's status once, whatever `daemon.antigravityLivePolling` says |
 

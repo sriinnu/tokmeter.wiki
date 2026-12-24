@@ -31,6 +31,7 @@ npx -y @sriinnu/tokmeter --today
 
 ## Recent releases
 
+- [1.30.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.30.0) curates TokmeterBar to eight flagship themes in four pairs (including `Surya`/`Soma` with optional sunrise/sunset switching), adds Hub **Agents** Mission Control with attested subagent/Sabha attribution (`CACHE_VERSION` 40), promotes **Ribhu** to a zero-config built-in parser with its Tsugite mark, moves Antigravity SQLite scans to a worker, cuts idle/Hub CPU and statusline overhead, and fixes the statusline orphan `ctx-*.json` leak.
 - [1.29.3](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.3) applies [context pricing](FAQ) per request, keeps the menu responsive during SQLite reads and counts simultaneous OpenCode and Kilo CLI messages separately when their IDs differ.
 - [1.29.2](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.2) limits concurrent file checks to reduce menu bar delays during large scans. [How refresh works](FAQ)
 - [1.29.1](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.1) keeps the menu bar up to date while it’s connected. Dashboard and status line reads reuse recent cost calculations. See [how refresh works](FAQ).

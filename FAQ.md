@@ -61,7 +61,7 @@ model. It uses cost for the share when prices are available. If some calls
 lack a price and token counts are available, it uses tokens. In that case
 the example shows 30%.
 
-**How does Hub Agents / subagent attribution work?** *(coming in the next release, `CACHE_VERSION 40`)*
+**How does Hub Agents / subagent attribution work?** *(1.30.0+, `CACHE_VERSION 40`)*
 Tokmeter builds parent/subagent attribution trees only from fields directly attested
 in local session files and sidecar metadata. Each API response is counted once with
 root precedence, and missing team, swarm, or role labels stay blank rather than being
@@ -87,7 +87,7 @@ In 1.29.3, the daemon can answer requests between batches of SQLite rows.
 For OpenCode and Kilo CLI, it can reuse the previous read while the database
 and its write-ahead log stay unchanged.
 
-*(Coming in the next release)* On the packaged Node daemon, Antigravity SQLite
+From 1.30.0, on the packaged Node daemon, Antigravity SQLite
 conversation reads run in a worker, and unfiltered `GET /api/daily` (plus warmed
 `GET /api/summary`) can serve the last completed snapshot for the current local day
 while a refresh runs, tagged with `X-Tokmeter-Computed-At`, `X-Tokmeter-Refreshing`,
@@ -128,8 +128,8 @@ its list rate.
 **Which agents are supported?**
 25 agents and editors have a built-in parser, including Claude Code, Codex, Gemini
 CLI, Cursor, OpenCode, Amp, Muse, Cline, Augment, Copilot CLI, Kimi CLI and Kimi
-Code, Qwen, Roo, Kilo, Droid, Zed, DeepSeek Harness and Ribhu *(zero-config built-in
-coming in the next release)*. That counts Codex CLI and Desktop separately, and Kilo
+Code, Qwen, Roo, Kilo, Droid, Zed, DeepSeek Harness and Ribhu (zero-config built-in
+since 1.30.0). That counts Codex CLI and Desktop separately, and Kilo
 Code and Kilo CLI separately.
 An agent with no built-in parser can register a path and emit a usage line via
 `customSources`; Chitragupta and Grok are tracked this way (legacy `ribhu`

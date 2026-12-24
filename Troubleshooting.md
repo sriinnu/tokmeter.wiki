@@ -113,7 +113,7 @@ isn't running and is being started. If it stays stale, run
 `tokmeter-mcp daemon install-agent` once: older LaunchAgents ran the daemon in
 macOS's throttled Background class.
 
-*(Coming in the next release)* `statusline` pushes session updates over HTTP
+Since 1.30.0, `statusline` pushes session updates over HTTP
 `POST /api/session-push` (falling back to WebSocket on older daemons returning
 `404`) and writes per-session `ctx-*.json` turn files only when `session_id` is
 present. To remove older orphan cache files left by earlier versions:
@@ -133,8 +133,8 @@ Don't use the old version's `uninstall-hooks`: it deleted every hook in
 Don't call a full scan in a loop — read the daemon (`127.0.0.1:9877`) or MCP
 server instead. Editing or re-saving old transcripts bumps their modification time
 and can make the daemon re-read them. It won't add usage to today, because a file's
-newest event time decides that, not its modification time or path date. On source /
-the next release, the daemon skips idle `state.json` fsync writes when nothing
+newest event time decides that, not its modification time or path date. Since 1.30.0,
+the daemon skips idle `state.json` fsync writes when nothing
 changed, and `TokmeterBar` pauses hidden animations and isolates day/night updates
 for near-zero idle CPU. It also guards its 5-second color-signal timer,
 background refresh snapshots, and Hub `YearHeatmap` against redundant SwiftUI

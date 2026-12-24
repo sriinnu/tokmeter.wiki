@@ -104,7 +104,7 @@ Some older saved days have totals without enough detail to combine filters.
 The Hub shows when that detail isn't available. If the heatmap can't load
 after upgrading the app, update and restart the daemon using the steps above.
 
-### Themes, Hub Agents, and `--demo` *(source / next release)*
+### Themes, Hub Agents, and `--demo` *(1.30.0+)*
 
 Themes are curated into eight flagship choices in four pairs: Pro Dark (**Terminal**,
 **Carbon**), Editorial Light (**Paper**, **Index**), Instruments (**Deck**, **Rams**),
