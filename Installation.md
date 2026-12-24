@@ -104,12 +104,16 @@ Some older saved days have totals without enough detail to combine filters.
 The Hub shows when that detail isn't available. If the heatmap can't load
 after upgrading the app, update and restart the daemon using the steps above.
 
-### Themes, Hub Agents, and `--demo` *(1.30.0+)*
+### Themes, Sealed Ledger, Hub Agents, and `--demo` *(1.30.0+, tray mark unified in 1.30.1)*
 
 Themes are curated into eight flagship choices in four pairs: Pro Dark (**Terminal**,
 **Carbon**), Editorial Light (**Paper**, **Index**), Instruments (**Deck**, **Rams**),
 and Celestial (**Surya**, **Soma**, with optional sunrise/sunset Auto Day/Night).
 Previously saved retired themes migrate automatically to the closest flagship theme.
+From **1.30.1**, TokmeterBar unifies the macOS menu bar tray icon (dual `@1x`/`@2x`
+pixel-snapped template mark with live center dot when connected, hollow when offline,
+and appearance-aware health-band tinting), popover headers, and Hub sidebars on the
+Sealed Ledger mark (`logo.svg`).
 The Hub adds an **Agents** tab showing strictly attested parent/subagent attribution
 trees, cache efficiency, and cost per response. Running `TokmeterBar --demo` opens
 an isolated offline preview using synthetic fixtures with zero daemon or saved

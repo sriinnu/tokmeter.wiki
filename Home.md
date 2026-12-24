@@ -4,7 +4,7 @@
 
 Tokmeter reads the session files your AI coding agents already write to disk and
 turns them into token and cost totals by project, model, provider, and day —
-across 25 agents and editors, including Claude Code, Codex, Gemini CLI, Cursor, and
+across 25 agents and editors, including Claude Code, Codex, Antigravity, Gemini CLI, Cursor, OpenCode, and
 Ribhu. It
 collects **zero telemetry, zero analytics, and zero crash reports**, and there's no
 account. Your usage data stays on your machine. The one command that sends a
@@ -31,6 +31,7 @@ npx -y @sriinnu/tokmeter --today
 
 ## Recent releases
 
+- [1.30.1](https://github.com/sriinnu/tokmeter/releases/tag/v1.30.1) unifies TokmeterBar's menu bar tray icon, popover headers, and Hub sidebars on the Sealed Ledger mark.
 - [1.30.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.30.0) curates TokmeterBar to eight flagship themes in four pairs (including `Surya`/`Soma` with optional sunrise/sunset switching), adds Hub **Agents** Mission Control with attested subagent/Sabha attribution (`CACHE_VERSION` 40), promotes **Ribhu** to a zero-config built-in parser with its Tsugite mark, moves Antigravity SQLite scans to a worker, cuts idle/Hub CPU and statusline overhead, and fixes the statusline orphan `ctx-*.json` leak.
 - [1.29.3](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.3) applies [context pricing](FAQ) per request, keeps the menu responsive during SQLite reads and counts simultaneous OpenCode and Kilo CLI messages separately when their IDs differ.
 - [1.29.2](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.2) limits concurrent file checks to reduce menu bar delays during large scans. [How refresh works](FAQ)
