@@ -118,4 +118,6 @@ ledger — the sign that a tool started writing somewhere tokmeter doesn't read
 yet. It exits with code 2 when it finds any. The daemon runs the same check
 after every day seals and shows a warning. Since 1.22.5 it also flags a tool
 database that was written on a day but gave no record dated that day — the sign
-that the tool changed its storage format.
+that the tool changed its storage format. From 1.30.2, `coverage` skips
+duplicate `.receipts/` directories and ignores non-usage metadata writes inside
+`opencode.db` / `kilo.db` (unrecognized schemas still warn).

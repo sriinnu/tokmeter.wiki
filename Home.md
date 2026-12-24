@@ -31,6 +31,7 @@ npx -y @sriinnu/tokmeter --today
 
 ## Recent releases
 
+- [1.30.2](https://github.com/sriinnu/tokmeter/releases/tag/v1.30.2) resolves `gemini-4-helium` pricing through Kosha's `gemini-4-helium-eap` row (and normalizes `helium` Antigravity orchestrator ids), counts Claude Code `2.1.355+` background `precompact.json` compaction usage (`CACHE_VERSION` 41), removes false coverage warnings for `.receipts/` and quiet OpenCode/Kilo metadata writes, and publishes the refreshed README and Retina screenshots to npm.
 - [1.30.1](https://github.com/sriinnu/tokmeter/releases/tag/v1.30.1) unifies TokmeterBar's menu bar tray icon, popover headers, and Hub sidebars on the Sealed Ledger mark.
 - [1.30.0](https://github.com/sriinnu/tokmeter/releases/tag/v1.30.0) curates TokmeterBar to eight flagship themes in four pairs (including `Surya`/`Soma` with optional sunrise/sunset switching), adds Hub **Agents** Mission Control with attested subagent/Sabha attribution (`CACHE_VERSION` 40), promotes **Ribhu** to a zero-config built-in parser with its Tsugite mark, moves Antigravity SQLite scans to a worker, cuts idle/Hub CPU and statusline overhead, and fixes the statusline orphan `ctx-*.json` leak.
 - [1.29.3](https://github.com/sriinnu/tokmeter/releases/tag/v1.29.3) applies [context pricing](FAQ) per request, keeps the menu responsive during SQLite reads and counts simultaneous OpenCode and Kilo CLI messages separately when their IDs differ.
